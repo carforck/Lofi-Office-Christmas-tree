@@ -1,0 +1,124 @@
+{
+ "experiencias": [
+  {
+   "tipo": "foto",
+   "src": "exp-01.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-02.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-03.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "video",
+   "src": "exp-04.mp4",
+   "duracion": 12.0
+  },
+  {
+   "tipo": "video",
+   "src": "exp-05.mp4",
+   "duracion": 12.0
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-06.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-07.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-08.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "video",
+   "src": "exp-09.mp4",
+   "duracion": 8.1
+  },
+  {
+   "tipo": "video",
+   "src": "exp-10.mp4",
+   "duracion": 5.0
+  },
+  {
+   "tipo": "video",
+   "src": "exp-11.mp4",
+   "duracion": 8.4
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-12.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-13.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-14.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-15.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-16.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-17.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-18.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-19.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-20.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "video",
+   "src": "exp-21.mp4",
+   "duracion": 4.9
+  },
+  {
+   "tipo": "video",
+   "src": "exp-22.mp4",
+   "duracion": 12.0
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-23.jpg",
+   "duracion": 5
+  },
+  {
+   "tipo": "foto",
+   "src": "exp-24.jpg",
+   "duracion": 5
+  }
+ ]
+}
