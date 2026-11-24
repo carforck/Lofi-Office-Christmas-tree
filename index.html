@@ -601,7 +601,7 @@ function agrupar(lista) {
   return [...resto.slice(0, inicio), ...grupo, ...resto.slice(inicio)];
 }
 async function cargarAdornos() {
-  const r = await (await fetch('api/adornos.json')).json();
+  const r = await (await fetch('api/adornos.json', { cache: 'no-store' })).json();
   if (r.adornos.length !== adornos.length) { adornos = agrupar(r.adornos); pintarAdornos(); }
   if (!r.listo) setTimeout(cargarAdornos, 3000);
 }
@@ -1094,7 +1094,7 @@ function iniciarChispas(cfg, img) {
 /* ---------- TV ---------- */
 async function iniciarTV(tv) {
   let lista = [];
-  try { lista = (await (await fetch('api/experiencias.json')).json()).experiencias; } catch {}
+  try { lista = (await (await fetch('api/experiencias.json', { cache: 'no-store' })).json()).experiencias; } catch {}
   if (!lista.length) return;
   const cuenta = tv.querySelector('.cuenta'), velo = tv.querySelector('.velo');
   let idx = -1, actual = null, timer = null;

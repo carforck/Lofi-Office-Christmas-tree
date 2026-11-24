@@ -1,9 +1,14 @@
 {
  "adornos": [
   {
-   "nombre": "Carlos",
-   "bola": "recorte/bola-5a482157d1f8.webp",
-   "completa": "recorte/completa-5a482157d1f8.webp"
+   "nombre": "Lina",
+   "bola": "recorte/bola-f7bf87d2fe05.webp",
+   "completa": "recorte/completa-f7bf87d2fe05.webp"
+  },
+  {
+   "nombre": "Melanie",
+   "bola": "recorte/bola-b4383c58c17e.webp",
+   "completa": "recorte/completa-b4383c58c17e.webp"
   },
   {
    "nombre": "Paula",
@@ -16,19 +21,9 @@
    "completa": "recorte/completa-0b4626954c38.webp"
   },
   {
-   "nombre": "Jhonatan",
-   "bola": "recorte/bola-4423d90ca9e7.webp",
-   "completa": "recorte/completa-4423d90ca9e7.webp"
-  },
-  {
-   "nombre": "Nelson J.",
-   "bola": "recorte/bola-4b49a85b2de1.webp",
-   "completa": "recorte/completa-4b49a85b2de1.webp"
-  },
-  {
-   "nombre": "Faiber",
-   "bola": "recorte/bola-3233ccf03c0e.webp",
-   "completa": "recorte/completa-3233ccf03c0e.webp"
+   "nombre": "Yasnaya",
+   "bola": "recorte/bola-ff97280386cd.webp",
+   "completa": "recorte/completa-ff97280386cd.webp"
   },
   {
    "nombre": "Jannina",
@@ -36,19 +31,29 @@
    "completa": "recorte/completa-f68b073abb63.webp"
   },
   {
+   "nombre": "Danelis",
+   "bola": "recorte/bola-7d0049d6d77a.webp",
+   "completa": "recorte/completa-7d0049d6d77a.webp"
+  },
+  {
    "nombre": "María",
    "bola": "recorte/bola-d0ba8a6af4db.webp",
    "completa": "recorte/completa-d0ba8a6af4db.webp"
   },
   {
-   "nombre": "Yasnaya",
-   "bola": "recorte/bola-ff97280386cd.webp",
-   "completa": "recorte/completa-ff97280386cd.webp"
+   "nombre": "Fernando",
+   "bola": "recorte/bola-2cb11d7e5419.webp",
+   "completa": "recorte/completa-2cb11d7e5419.webp"
   },
   {
-   "nombre": "Melanie",
-   "bola": "recorte/bola-b4383c58c17e.webp",
-   "completa": "recorte/completa-b4383c58c17e.webp"
+   "nombre": "Carlos",
+   "bola": "recorte/bola-5a482157d1f8.webp",
+   "completa": "recorte/completa-5a482157d1f8.webp"
+  },
+  {
+   "nombre": "Nelson J.",
+   "bola": "recorte/bola-4b49a85b2de1.webp",
+   "completa": "recorte/completa-4b49a85b2de1.webp"
   },
   {
    "nombre": "Yuli",
@@ -56,19 +61,14 @@
    "completa": "recorte/completa-183ec4d0ea16.webp"
   },
   {
-   "nombre": "Danelis",
-   "bola": "recorte/bola-7d0049d6d77a.webp",
-   "completa": "recorte/completa-7d0049d6d77a.webp"
+   "nombre": "Faiber",
+   "bola": "recorte/bola-3233ccf03c0e.webp",
+   "completa": "recorte/completa-3233ccf03c0e.webp"
   },
   {
-   "nombre": "Lina",
-   "bola": "recorte/bola-f7bf87d2fe05.webp",
-   "completa": "recorte/completa-f7bf87d2fe05.webp"
-  },
-  {
-   "nombre": "Fernando",
-   "bola": "recorte/bola-2cb11d7e5419.webp",
-   "completa": "recorte/completa-2cb11d7e5419.webp"
+   "nombre": "Jhonatan",
+   "bola": "recorte/bola-4423d90ca9e7.webp",
+   "completa": "recorte/completa-4423d90ca9e7.webp"
   }
  ],
  "listo": true
