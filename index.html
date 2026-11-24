@@ -993,15 +993,16 @@ function iniciarAsomados(cfg, img) {
   const POSE = {
     abajo:     (m, g) => [`translate(0,105%) rotate(0deg)`,               `translate(0,${(1 - m) * 100}%) rotate(${g}deg)`],
     arriba:    (m, g) => [`translate(0,-105%) rotate(180deg)`,            `translate(0,${-(1 - m) * 100}%) rotate(${180 + g}deg)`],
-    izquierda: (m, g) => [`translate(-105%,-50%) rotate(10deg)`,          `translate(${-(1 - m) * 100}%,-50%) rotate(${10 + g}deg)`],
-    derecha:   (m, g) => [`translate(105%,-50%) rotate(-10deg)`,          `translate(${(1 - m) * 100}%,-50%) rotate(${-10 + g}deg)`],
+    izquierda: (m, g, ty = '-50%') => [`translate(-105%,${ty}) rotate(10deg)`, `translate(${-(1 - m) * 100}%,${ty}) rotate(${10 + g}deg)`],
+    derecha:   (m, g, ty = '-50%') => [`translate(105%,${ty}) rotate(-10deg)`,  `translate(${(1 - m) * 100}%,${ty}) rotate(${-10 + g}deg)`],
   };
   const lugares = A.lugares.map(l => {
     const v = vidrios[l.vidrio];
     const pos = { width: pc(l.ancho, v.bw) };
     if (l.desde === 'abajo' || l.desde === 'arriba') { pos.left = pc(l.x - l.ancho / 2 - v.bx, v.bw); pos[l.desde === 'abajo' ? 'bottom' : 'top'] = '0'; }
-    else { pos.top = pc(l.y - v.by, v.bh); pos[l.desde === 'izquierda' ? 'left' : 'right'] = '0'; }
-    return { ...l, v, pos };
+    else { pos.top = pc((l.base ?? l.y) - v.by, v.bh); pos[l.desde === 'izquierda' ? 'left' : 'right'] = '0'; }
+    // base = altura de la barbilla (la cabeza se apoya ahí y se ve completa); y = centro de la cabeza (antiguo)
+    return { ...l, v, pos, ty: l.base != null ? '-100%' : '-50%' };
   });
   const personas = A.personas.map(p => {
     const e = document.createElement('img'); e.src = 'static/fondos/' + p.imagen; e.alt = p.nombre; e.title = p.nombre; e.decoding = 'async';
@@ -1010,7 +1011,7 @@ function iniciarAsomados(cfg, img) {
   const asomar = (p, l, quieto) => {
     const e = p.e; l.v.d.appendChild(e);
     e.style.cssText = ''; Object.assign(e.style, l.pos);
-    const g = (Math.random() * 2 - 1) * 4, [oculto, visto] = POSE[l.desde](l.muestra, g), [, visto2] = POSE[l.desde](l.muestra, -g);
+    const g = (Math.random() * 2 - 1) * 4, [oculto, visto] = POSE[l.desde](l.muestra, g, l.ty), [, visto2] = POSE[l.desde](l.muestra, -g, l.ty);
     e.style.visibility = 'visible';
     if (quieto) { e.style.transform = visto; return; }
     const an = e.animate([

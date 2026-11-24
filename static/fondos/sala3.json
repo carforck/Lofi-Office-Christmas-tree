@@ -1679,44 +1679,44 @@
    {
     "vidrio": "abajoIzq",
     "desde": "izquierda",
-    "y": 432,
     "ancho": 100,
-    "muestra": 0.88
+    "muestra": 0.88,
+    "base": 489
    },
    {
     "vidrio": "abajoIzq",
     "desde": "derecha",
-    "y": 436,
     "ancho": 100,
-    "muestra": 0.88
+    "muestra": 0.88,
+    "base": 489
    },
    {
     "vidrio": "arribaIzq",
     "desde": "izquierda",
-    "y": 268,
     "ancho": 92,
-    "muestra": 0.88
+    "muestra": 0.88,
+    "base": 302
    },
    {
     "vidrio": "arribaIzq",
     "desde": "derecha",
-    "y": 272,
     "ancho": 92,
-    "muestra": 0.88
+    "muestra": 0.88,
+    "base": 308
    },
    {
     "vidrio": "arribaDer",
     "desde": "izquierda",
-    "y": 274,
     "ancho": 90,
-    "muestra": 0.88
+    "muestra": 0.88,
+    "base": 309
    },
    {
     "vidrio": "arribaDer",
     "desde": "derecha",
-    "y": 278,
     "ancho": 88,
-    "muestra": 0.85
+    "muestra": 0.85,
+    "base": 314
    }
   ],
   "personas": [
