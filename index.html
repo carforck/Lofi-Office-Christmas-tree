@@ -126,6 +126,10 @@
   body.modo-imagen .bolaWrap img, body.modo-imagen .luzBola { animation: giroBola calc(var(--d, 4s) * 1.6) ease-in-out infinite alternate; animation-delay: var(--r, 0s); }
   body.modo-imagen .luzBola { animation: giroBola calc(var(--d, 4s) * 1.6) ease-in-out infinite alternate, reflejo 4.5s ease-in-out infinite alternate; }
   @keyframes giroBola { from { transform: rotateY(-22deg); } to { transform: rotateY(22deg); } }
+  /* Caras que se asoman por los vidrios de la ventana (encima del fondo, debajo de la nieve) */
+  .vidrioAsomo { position:absolute; overflow:hidden; pointer-events:none; }
+  .vidrioAsomo img { position:absolute; height:auto; pointer-events:auto; cursor:pointer; visibility:hidden;
+    filter: brightness(.8) saturate(.92) contrast(1.04) drop-shadow(0 0 .5cqw rgba(120,160,255,.35)); }
   /* Tren */
   #capaGato { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3; }
   #capaGato .suspiro { stroke-dasharray: 160; stroke-dashoffset: 160; animation: suspiro 9s ease-in-out infinite; }
@@ -205,7 +209,7 @@
   <button id="btnNombres" class="activo">Nombres</button>
   <button id="btnTren" class="activo">Tren</button>
   <button id="btnMano">Mano Grinch</button>
-  <button id="btnLofi">Lofi</button>
+  <button id="btnLofi" hidden>Lofi</button>
   
 </div>
 <div id="zoom"><figure><img alt=""><figcaption></figcaption></figure></div>
@@ -213,7 +217,7 @@
 
 <script>
 const T = '#2b1a14';               // tinta de los contornos
-if (new URLSearchParams(location.search).has('tv')) document.body.classList.add('modo-tv', 'lofi');
+if (new URLSearchParams(location.search).has('tv')) document.body.classList.add('modo-tv');
 const C = `stroke="${T}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
 let semilla = 11;
 const azar = () => { semilla = (semilla * 16807) % 2147483647; return (semilla - 1) / 2147483646; };
@@ -947,12 +951,74 @@ function construirEfectos(cfg, img) {
   if (cfg.tren) iniciarTrenImagen(cfg, img);
   iniciarChispas(cfg, img);
   if (cfg.gato) iniciarGato(cfg, img);
+  if (cfg.asomados) iniciarAsomados(cfg, img);
   // Logos sutiles en los puños de las medias pintadas
   (cfg.logosMedias || []).forEach(e => {
     const l = document.createElement('img'); l.src = e.logo; l.alt = '';
     Object.assign(l.style, { position: 'absolute', left: pc(e.x - e.ancho / 2, W), top: pc(e.y, H), width: pc(e.ancho, W), transform: `translateY(-50%) rotate(${e.giro ?? 0}deg)`, opacity: e.opacidad ?? .85, mixBlendMode: 'multiply', pointerEvents: 'none', zIndex: 2 });
     esc.appendChild(l);
   });
+}
+
+/* ---------- Caras que se asoman por la ventana, por turnos y en distintos vidrios ---------- */
+function iniciarAsomados(cfg, img) {
+  const A = cfg.asomados, W = cfg.ancho, H = cfg.alto, pc = (v, t) => (v / t * 100).toFixed(3) + '%';
+  // Un contenedor por vidrio, recortado con su forma (para no tapar travesaños, quetzal ni árbol)
+  const vidrios = {};
+  Object.entries(A.vidrios).forEach(([nom, pts]) => {
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+    const bx = Math.min(...xs), by = Math.min(...ys), bw = Math.max(...xs) - bx, bh = Math.max(...ys) - by;
+    const d = document.createElement('div'); d.className = 'vidrioAsomo';
+    Object.assign(d.style, { left: pc(bx, W), top: pc(by, H), width: pc(bw, W), height: pc(bh, H),
+      clipPath: `polygon(${pts.map(([x, y]) => `${((x - bx) / bw * 100).toFixed(2)}% ${((y - by) / bh * 100).toFixed(2)}%`).join(',')})` });
+    img.insertAdjacentElement('afterend', d);
+    vidrios[nom] = { d, bx, by, bw, bh };
+  });
+  // Cada lugar: en qué vidrio, por dónde entra la cabeza y cuánto se deja ver
+  const POSE = {
+    abajo:     (m, g) => [`translate(0,105%) rotate(0deg)`,               `translate(0,${(1 - m) * 100}%) rotate(${g}deg)`],
+    arriba:    (m, g) => [`translate(0,-105%) rotate(180deg)`,            `translate(0,${-(1 - m) * 100}%) rotate(${180 + g}deg)`],
+    izquierda: (m, g) => [`translate(-105%,-50%) rotate(10deg)`,          `translate(${-(1 - m) * 100}%,-50%) rotate(${10 + g}deg)`],
+    derecha:   (m, g) => [`translate(105%,-50%) rotate(-10deg)`,          `translate(${(1 - m) * 100}%,-50%) rotate(${-10 + g}deg)`],
+  };
+  const lugares = A.lugares.map(l => {
+    const v = vidrios[l.vidrio];
+    const pos = { width: pc(l.ancho, v.bw) };
+    if (l.desde === 'abajo' || l.desde === 'arriba') { pos.left = pc(l.x - l.ancho / 2 - v.bx, v.bw); pos[l.desde === 'abajo' ? 'bottom' : 'top'] = '0'; }
+    else { pos.top = pc(l.y - v.by, v.bh); pos[l.desde === 'izquierda' ? 'left' : 'right'] = '0'; }
+    return { ...l, v, pos };
+  });
+  const personas = A.personas.map(p => {
+    const e = document.createElement('img'); e.src = 'static/fondos/' + p.imagen; e.alt = p.nombre; e.title = p.nombre; e.decoding = 'async';
+    return { ...p, e };
+  });
+  const asomar = (p, l, quieto) => {
+    const e = p.e; l.v.d.appendChild(e);
+    e.style.cssText = ''; Object.assign(e.style, l.pos);
+    const g = (Math.random() * 2 - 1) * 4, [oculto, visto] = POSE[l.desde](l.muestra, g), [, visto2] = POSE[l.desde](l.muestra, -g);
+    e.style.visibility = 'visible';
+    if (quieto) { e.style.transform = visto; return; }
+    const an = e.animate([
+      { transform: oculto, offset: 0 }, { transform: visto, offset: .18 }, { transform: visto2, offset: .42 },
+      { transform: visto, offset: .62 }, { transform: visto2, offset: .8 }, { transform: oculto, offset: 1 }],
+      { duration: (A.duracion ?? 5.2) * 1000, easing: 'ease-in-out' });
+    l.ocupado = p.ocupado = true;
+    an.onfinish = () => { e.style.visibility = 'hidden'; l.ocupado = p.ocupado = false; };
+  };
+  // ?asomados = todos quietos en su lugar (para revisar posiciones)
+  if (new URLSearchParams(location.search).has('asomados')) { lugares.forEach((l, i) => asomar(personas[i % personas.length], l, true)); return; }
+  let cola = [], ultimo = null;
+  const siguiente = () => {
+    if (!cola.length) cola = personas.slice().sort(() => Math.random() - .5);
+    const p = cola.shift();
+    const libres = lugares.filter(l => !l.ocupado && l !== ultimo);
+    if (!libres.length || p.ocupado) return;
+    ultimo = libres[Math.floor(Math.random() * libres.length)];
+    asomar(p, ultimo);
+  };
+  // Clic en una cara: se esconde y aparece otra
+  personas.forEach(p => p.e.addEventListener('click', () => { p.e.getAnimations().forEach(a => a.finish()); siguiente(); }));
+  setTimeout(() => { siguiente(); setInterval(() => { siguiente(); if (Math.random() < (A.dobles ?? .2)) siguiente(); }, (A.cada ?? 6.5) * 1000); }, 2500);
 }
 
 /* ---------- Chispas, brasas y parpadeo de fuego, velas y farol ---------- */
@@ -1020,9 +1086,24 @@ async function iniciarTV(tv) {
   const crear = it => {
     const el = document.createElement(it.tipo === 'video' ? 'video' : 'img');
     el.className = 'diapo'; el.src = 'experiencias/' + it.src;
-    if (it.tipo === 'video') { el.muted = true; el.playsInline = true; el.preload = 'auto'; }
+    if (it.tipo === 'video') {
+      // como atributos (no solo propiedades): Safari/iOS y algunos Chrome los exigen para reproducir solos
+      el.muted = true; el.setAttribute('muted', ''); el.setAttribute('playsinline', ''); el.playsInline = true; el.preload = 'auto';
+      el.load();
+    }
     return el;
   };
+  // Vigilante: si el video activo deja de avanzar (red lenta, buffer), se reintenta; si sigue pegado, se pasa al siguiente
+  let ultimoT = -1, quieto = 0;
+  setInterval(() => {
+    if (!actual || actual.tagName !== 'VIDEO' || actual.ended) { quieto = 0; return; }
+    if (actual.currentTime === ultimoT) {
+      quieto++;
+      if (quieto === 2) actual.play().catch(() => {});
+      if (quieto >= 6) { quieto = 0; avanzar(); }
+    } else quieto = 0;
+    ultimoT = actual.currentTime;
+  }, 1000);
   let siguienteEl = crear(lista[0]);
   const avanzar = () => {
     clearTimeout(timer);

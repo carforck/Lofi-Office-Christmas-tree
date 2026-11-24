@@ -1590,5 +1590,184 @@
    688
   ],
   "mensaje": "Patroclo"
+ },
+ "asomados": {
+  "cada": 6.5,
+  "duracion": 5.2,
+  "dobles": 0.2,
+  "vidrios": {
+   "abajoIzq": [
+    [
+     341,
+     316
+    ],
+    [
+     499,
+     324
+    ],
+    [
+     499,
+     486
+    ],
+    [
+     346,
+     486
+    ],
+    [
+     346,
+     456
+    ],
+    [
+     352,
+     442
+    ],
+    [
+     352,
+     412
+    ],
+    [
+     341,
+     403
+    ]
+   ],
+   "arribaIzq": [
+    [
+     341,
+     166
+    ],
+    [
+     496,
+     174
+    ],
+    [
+     496,
+     305
+    ],
+    [
+     341,
+     299
+    ]
+   ],
+   "arribaDer": [
+    [
+     517,
+     177
+    ],
+    [
+     596,
+     177
+    ],
+    [
+     634,
+     240
+    ],
+    [
+     646,
+     240
+    ],
+    [
+     646,
+     311
+    ],
+    [
+     517,
+     306
+    ]
+   ]
+  },
+  "lugares": [
+   {
+    "vidrio": "abajoIzq",
+    "desde": "izquierda",
+    "y": 432,
+    "ancho": 100,
+    "muestra": 0.88
+   },
+   {
+    "vidrio": "abajoIzq",
+    "desde": "derecha",
+    "y": 436,
+    "ancho": 100,
+    "muestra": 0.88
+   },
+   {
+    "vidrio": "arribaIzq",
+    "desde": "izquierda",
+    "y": 268,
+    "ancho": 92,
+    "muestra": 0.88
+   },
+   {
+    "vidrio": "arribaIzq",
+    "desde": "derecha",
+    "y": 272,
+    "ancho": 92,
+    "muestra": 0.88
+   },
+   {
+    "vidrio": "arribaDer",
+    "desde": "izquierda",
+    "y": 274,
+    "ancho": 90,
+    "muestra": 0.88
+   },
+   {
+    "vidrio": "arribaDer",
+    "desde": "derecha",
+    "y": 278,
+    "ancho": 88,
+    "muestra": 0.85
+   }
+  ],
+  "personas": [
+   {
+    "nombre": "Jhonatan",
+    "imagen": "grinch-jhonatan.png"
+   },
+   {
+    "nombre": "Faiber",
+    "imagen": "asomados/faiber.png"
+   },
+   {
+    "nombre": "Melanie",
+    "imagen": "asomados/melanie.png"
+   },
+   {
+    "nombre": "Nelson",
+    "imagen": "asomados/nelson.png"
+   },
+   {
+    "nombre": "Fernando",
+    "imagen": "asomados/fernando.png"
+   },
+   {
+    "nombre": "Danelis",
+    "imagen": "asomados/danelis.png"
+   },
+   {
+    "nombre": "Yasnaya",
+    "imagen": "asomados/yasnaya.png"
+   },
+   {
+    "nombre": "Carlos",
+    "imagen": "asomados/carlos.png"
+   },
+   {
+    "nombre": "Paula",
+    "imagen": "asomados/paula.png"
+   },
+   {
+    "nombre": "Jannina",
+    "imagen": "asomados/jannina.png"
+   },
+   {
+    "nombre": "Yuli",
+    "imagen": "asomados/yuli.png"
+   },
+   {
+    "nombre": "Lina",
+    "imagen": "asomados/lina.png"
+   }
+  ]
  }
 }
