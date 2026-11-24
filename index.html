@@ -535,14 +535,30 @@ function construirArbol() {
 /* ======================== FOTOS COMO ESFERAS ======================== */
 const escapar = t => t.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let adornos = [], conMano = false;
+// Filas del árbol: prueba repartos (de arriba a abajo, cada fila igual o más llena) y se queda con el
+// que deja más espacio entre esferas, tanto de lado como de una fila a otra.
+const ARBOL_Y0 = 335, ARBOL_Y1 = 835, ARBOL_ANCHO = .75;
+function filasPara(n) {
+  let mejor = null;
+  const probar = (filas) => {
+    const R = filas.length, vg = R > 1 ? (ARBOL_Y1 - ARBOL_Y0) / (R - 1) : 999;
+    let hs = 999;
+    filas.forEach((c, i) => { const y = R === 1 ? 600 : ARBOL_Y0 + (ARBOL_Y1 - ARBOL_Y0) * i / (R - 1); if (c > 1) hs = Math.min(hs, 2 * mitad(y) * ARBOL_ANCHO / (c - 1)); });
+    const nota = Math.min(hs, vg * 1.1) - R * .5;   // a igualdad, menos filas
+    if (!mejor || nota > mejor.nota) mejor = { filas: [...filas], nota };
+  };
+  const armar = (filas, resto, min, R) => {
+    if (filas.length === R) { if (!resto) probar(filas); return; }
+    for (let c = filas.length ? Math.max(min, 2) : 1; c <= Math.min(resto, filas.length ? 6 : 2); c++) armar([...filas, c], resto - c, c, R);
+  };
+  for (let R = 1; R <= 6; R++) armar([], n, 1, R);
+  return mejor ? mejor.filas : [n];
+}
 function posiciones(n) {
-  const filas = []; let restantes = n, fila = 0;
-  const capacidad = n <= 11 ? [2, 3, 3, 3] : [2, 3, 3, 4, 4, 5];
-  while (restantes > 0) { const c = Math.min(capacidad[Math.min(fila, capacidad.length - 1)], restantes); filas.push(c); restantes -= c; fila++; }
-  const out = [], y0 = 345, y1 = 815;
+  const filas = filasPara(n), out = [], y0 = ARBOL_Y0, y1 = ARBOL_Y1;
   filas.forEach((c, i) => {
     const y = filas.length === 1 ? 600 : y0 + (y1 - y0) * i / (filas.length - 1);
-    const hw = mitad(y) * .72;
+    const hw = mitad(y) * ARBOL_ANCHO;
     for (let j = 0; j < c; j++) { const x = c === 1 ? 500 : 500 - hw + (2 * hw) * j / (c - 1); out.push({ x: x + (i % 2 ? 16 : -16) * (c === 1 ? 0 : 1), y }); }
   });
   return out;
@@ -575,8 +591,7 @@ function agrupar(lista) {
   lista = [...lista].sort(() => Math.random() - .5);
   const grupo = lista.filter(a => JUNTOS.includes(norm(a.nombre))), resto = lista.filter(a => !grupo.includes(a));
   if (grupo.length < 2) return lista;
-  const n = lista.length, cap = n <= 11 ? [2, 3, 3, 3] : [2, 3, 3, 4, 4, 5], filas = []; let q = n, f = 0;
-  while (q > 0) { const c = Math.min(cap[Math.min(f, cap.length - 1)], q); filas.push(c); q -= c; f++; }
+  const filas = filasPara(lista.length);
   const aptas = filas.map((c, i) => [c, i]).filter(([c]) => c >= grupo.length).map(([, i]) => i);
   if (!aptas.length) return lista;
   const elegida = aptas[Math.floor(Math.random() * aptas.length)];
