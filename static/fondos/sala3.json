@@ -1775,6 +1775,26 @@
    {
     "nombre": "María",
     "imagen": "asomados/maria-carrasquilla.png"
+   },
+   {
+    "nombre": "Dr. Alvis",
+    "imagen": "asomados/nelson-alvis.png"
+   },
+   {
+    "nombre": "Josefina",
+    "imagen": "asomados/josefina.png"
+   },
+   {
+    "nombre": "Josefina (mamá)",
+    "imagen": "asomados/josefina-mama.png"
+   },
+   {
+    "nombre": "Jossie",
+    "imagen": "asomados/jossie.png"
+   },
+   {
+    "nombre": "Gaby",
+    "imagen": "asomados/gaby.png"
    }
   ]
  }
